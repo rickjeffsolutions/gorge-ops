@@ -1,0 +1,112 @@
+# GorgeOps .gitignore
+# última vez que olvidé esto, Priya me mandó un mensaje a las 3am
+# nunca más
+
+# --- node / build garbage ---
+node_modules/
+dist/
+build/
+.next/
+out/
+.turbo/
+*.tsbuildinfo
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+dist/
+*.so
+
+# --- the cursed prototypes. do NOT delete these folders, just ignore them ---
+# Kenji said we still need stuff from actual_final_USE_THIS, apparently
+final/
+final2/
+actual_final_USE_THIS/
+
+# --- secrets / env (PLEASE for the love of god do not commit these) ---
+# this happened once. ticket #CR-2291. we don't talk about it.
+.env
+.env.local
+.env.*.local
+.env.production
+.env.staging
+secrets.json
+secrets.yaml
+config/local.yml
+*.pem
+*.key
+*.p12
+*.pfx
+
+# --- logs ---
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# --- OS garbage ---
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+desktop.ini
+# Mehmet please stop committing .DS_Store files i beg you
+
+# --- editors ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.suo
+*.user
+
+# --- testing / coverage ---
+coverage/
+.nyc_output/
+*.lcov
+.pytest_cache/
+htmlcov/
+
+# --- misc runtime ---
+.cache/
+tmp/
+temp/
+*.tmp
+*.bak
+*.orig
+
+# --- gorge-ops specific ---
+# sanction export staging area, these can be HUGE (30MB+ XMLs from IFSC feed)
+exports/staging/
+exports/tmp/
+# athlete photo uploads (local dev only)
+uploads/local/
+# the sqlite db we use for local dev, not the real one obviously
+gorge_local.db
+gorge_dev.db
+# soren's test data files. they have real athlete names in them. GDPR issue waiting to happen
+test_data/soren/
+
+# --- terraform / infra ---
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+# не трогай — это Olivia настраивала и уехала в отпуск
+.terraform.lock.hcl
+
+# coverage reports nobody looks at
+reports/
